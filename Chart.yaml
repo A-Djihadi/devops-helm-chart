@@ -1,0 +1,11 @@
+apiVersion: v2
+name: myapp
+description: Chart Helm minimaliste — Deployment, Service, Ingress, ConfigMap multi-environnements
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+
+maintainers:
+  - name: Djihadi Ahamdy
+    email: djihadi.ahamdy@gmail.com
+    url: https://djihadi.dev

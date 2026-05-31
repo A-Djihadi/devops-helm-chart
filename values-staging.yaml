@@ -1,0 +1,22 @@
+replicaCount: 1
+
+image:
+  tag: "staging"
+
+ingress:
+  enabled: true
+  hostname: staging.myapp.example.com
+  tls: false
+
+configmap:
+  data:
+    APP_ENV: staging
+    LOG_LEVEL: debug
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi

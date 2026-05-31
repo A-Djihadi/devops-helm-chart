@@ -1,0 +1,13 @@
+Application {{ include "myapp.fullname" . }} déployée avec succès.
+
+{{- if .Values.ingress.enabled }}
+Accessible via : http{{ if .Values.ingress.tls }}s{{ end }}://{{ .Values.ingress.hostname }}
+{{- else }}
+Pour accéder à l'application en local :
+  kubectl port-forward svc/{{ include "myapp.fullname" . }} 8080:{{ .Values.service.port }}
+  Puis ouvrir : http://localhost:8080
+{{- end }}
+
+Vérifier le déploiement :
+  kubectl get pods -l "app.kubernetes.io/name={{ include "myapp.fullname" . }}"
+  kubectl rollout status deployment/{{ include "myapp.fullname" . }}
